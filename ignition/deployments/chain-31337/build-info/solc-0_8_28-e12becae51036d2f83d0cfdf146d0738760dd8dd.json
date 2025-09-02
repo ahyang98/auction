@@ -1,0 +1,44 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-e12becae51036d2f83d0cfdf146d0738760dd8dd",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/mocks/MockPriceFeed.sol": "project/contracts/mocks/MockPriceFeed.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": [
+        "project/:@chainlink/contracts/=npm/@chainlink/contracts@1.3.0/"
+      ]
+    },
+    "sources": {
+      "npm/@chainlink/contracts@1.3.0/src/v0.8/shared/interfaces/AggregatorV3Interface.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\n// solhint-disable-next-line interface-starts-with-i\ninterface AggregatorV3Interface {\n  function decimals() external view returns (uint8);\n\n  function description() external view returns (string memory);\n\n  function version() external view returns (uint256);\n\n  function getRoundData(\n    uint80 _roundId\n  ) external view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\n\n  function latestRoundData()\n    external\n    view\n    returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\n}\n"
+      },
+      "project/contracts/mocks/MockPriceFeed.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.28;\r\n\r\nimport \"@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol\";\r\n\r\n// 模拟 Chainlink 价格预言机\r\ncontract MockPriceFeed is AggregatorV3Interface {\r\n    uint8 public override decimals;\r\n    int256 public latestAnswer; // 最新价格\r\n    uint256 public latestTimestamp; // 最新时间戳\r\n\r\n    constructor(uint8 _decimals, int256 _initialPrice) {\r\n        decimals = _decimals;\r\n        latestAnswer = _initialPrice;\r\n        latestTimestamp = block.timestamp;\r\n    }\r\n\r\n    // 手动更新价格（测试中调用）\r\n    function setPrice(int256 _newPrice) external {\r\n        latestAnswer = _newPrice;\r\n        latestTimestamp = block.timestamp;\r\n    }\r\n\r\n    // 实现接口的其他方法（返回默认值）\r\n    function description() external pure override returns (string memory) {\r\n        return \"Mock Price Feed\";\r\n    }\r\n\r\n    function version() external pure override returns (uint256) {\r\n        return 4;\r\n    }\r\n\r\n    function getRoundData(uint80)\r\n        external\r\n        view\r\n        override\r\n        returns (\r\n            uint80 roundId,\r\n            int256 answer,\r\n            uint256 startedAt,\r\n            uint256 updatedAt,\r\n            uint80 answeredInRound\r\n        )\r\n    {\r\n        return (0, latestAnswer, 0, latestTimestamp, 0);\r\n    }\r\n\r\n    function latestRoundData()\r\n        external\r\n        view\r\n        override\r\n        returns (\r\n            uint80 roundId,\r\n            int256 answer,\r\n            uint256 startedAt,\r\n            uint256 updatedAt,\r\n            uint80 answeredInRound\r\n        )\r\n    {\r\n        return (0, latestAnswer, 0, latestTimestamp, 0);\r\n    }\r\n}"
+      }
+    }
+  }
+}

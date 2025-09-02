@@ -1,0 +1,180 @@
+{
+  "_format": "hh3-artifact-1",
+  "contractName": "MockPriceFeed",
+  "sourceName": "contracts/mocks/MockPriceFeed.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint8",
+          "name": "_decimals",
+          "type": "uint8"
+        },
+        {
+          "internalType": "int256",
+          "name": "_initialPrice",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "description",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint80",
+          "name": "",
+          "type": "uint80"
+        }
+      ],
+      "name": "getRoundData",
+      "outputs": [
+        {
+          "internalType": "uint80",
+          "name": "roundId",
+          "type": "uint80"
+        },
+        {
+          "internalType": "int256",
+          "name": "answer",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "updatedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint80",
+          "name": "answeredInRound",
+          "type": "uint80"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestAnswer",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestRoundData",
+      "outputs": [
+        {
+          "internalType": "uint80",
+          "name": "roundId",
+          "type": "uint80"
+        },
+        {
+          "internalType": "int256",
+          "name": "answer",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "updatedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint80",
+          "name": "answeredInRound",
+          "type": "uint80"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestTimestamp",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "_newPrice",
+          "type": "int256"
+        }
+      ],
+      "name": "setPrice",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "version",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b506040516102bb3803806102bb833981016040819052602b91604a565b5f805460ff191660ff9390931692909217909155600155426002556079565b5f5f60408385031215605a575f5ffd5b825160ff811681146069575f5ffd5b6020939093015192949293505050565b610235806100865f395ff3fe608060405234801561000f575f5ffd5b5060043610610085575f3560e01c80638205bf6a116100585780638205bf6a146100fb5780639a6fc8f514610104578063f7a3080614610159578063feaf968c14610172575f5ffd5b8063313ce5671461008957806350d25bcd146100ac57806354fd4d50146100c35780637284e416146100ca575b5f5ffd5b5f546100959060ff1681565b60405160ff90911681526020015b60405180910390f35b6100b560015481565b6040519081526020016100a3565b60046100b5565b604080518082018252600f81526e135bd8dac8141c9a58d94811995959608a1b602082015290516100a39190610183565b6100b560025481565b6101226101123660046101b8565b506001546002545f928391908290565b6040805169ffffffffffffffffffff968716815260208101959095528401929092526060830152909116608082015260a0016100a3565b6101706101673660046101e8565b60015542600255565b005b6001546002545f9190829081610122565b602081525f82518060208401528060208501604085015e5f604082850101526040601f19601f83011684010191505092915050565b5f602082840312156101c8575f5ffd5b813569ffffffffffffffffffff811681146101e1575f5ffd5b9392505050565b5f602082840312156101f8575f5ffd5b503591905056fea264697066735822122008a38b5d34d31da6093aed5ffb9add95a62172a889d2888a62d23e5ce5d4b18d64736f6c634300081c0033",
+  "deployedBytecode": "0x608060405234801561000f575f5ffd5b5060043610610085575f3560e01c80638205bf6a116100585780638205bf6a146100fb5780639a6fc8f514610104578063f7a3080614610159578063feaf968c14610172575f5ffd5b8063313ce5671461008957806350d25bcd146100ac57806354fd4d50146100c35780637284e416146100ca575b5f5ffd5b5f546100959060ff1681565b60405160ff90911681526020015b60405180910390f35b6100b560015481565b6040519081526020016100a3565b60046100b5565b604080518082018252600f81526e135bd8dac8141c9a58d94811995959608a1b602082015290516100a39190610183565b6100b560025481565b6101226101123660046101b8565b506001546002545f928391908290565b6040805169ffffffffffffffffffff968716815260208101959095528401929092526060830152909116608082015260a0016100a3565b6101706101673660046101e8565b60015542600255565b005b6001546002545f9190829081610122565b602081525f82518060208401528060208501604085015e5f604082850101526040601f19601f83011684010191505092915050565b5f602082840312156101c8575f5ffd5b813569ffffffffffffffffffff811681146101e1575f5ffd5b9392505050565b5f602082840312156101f8575f5ffd5b503591905056fea264697066735822122008a38b5d34d31da6093aed5ffb9add95a62172a889d2888a62d23e5ce5d4b18d64736f6c634300081c0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {},
+  "inputSourceName": "project/contracts/mocks/MockPriceFeed.sol",
+  "buildInfoId": "solc-0_8_28-e12becae51036d2f83d0cfdf146d0738760dd8dd"
+}
